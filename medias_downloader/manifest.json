@@ -1,0 +1,37 @@
+{
+  "manifest_version": 2,
+  "name": "Medias Downloader",
+  "version": "1.0",
+  "description": "Télécharge les vidéos (AV1 + Opus) et audios (Opus) depuis YouTube, Dailymotion, Vimeo, etc. via yt-dlp et ffmpeg.",
+  "author": "Crius",
+  "license": "GPL-3.0-or-later",
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "nativeMessaging"
+  ],
+  "browser_action": {
+    "default_icon": {
+      "48": "icon48.png",
+      "128": "icon128.png"
+    },
+    "default_title": "Medias Downloader",
+    "default_popup": "popup.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "medias_downloader-v2@crius.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  }
+}

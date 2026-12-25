@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Medias Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="icon48.png" alt="Logo" class="logo">
+      <h1>Medias Downloader</h1>
+      <button id="aboutBtn" class="btn-icon" title="À propos">ℹ</button>
+    </header>
+
+    <label for="urlInput">URL du média (onglet actif détecté automatiquement) :</label>
+    <div class="row">
+      <input type="text" id="urlInput" placeholder="https://www.youtube.com/watch?v=...">
+      <button id="checkUrlBtn" class="btn-secondary">Check URL</button>
+    </div>
+
+    <label for="formatSelect">Format / Qualité :</label>
+    <select id="formatSelect">
+      <option value="video:bv*[vcodec^=av01][format_id!*=sr]+ba[acodec=opus]/bv*[vcodec^=av01][format_id!*=sr]+ba/bv*+ba/b">Vidéo (Auto : AV1 + Opus ou meilleure disponible)</option>
+      <option value="audio:ba[acodec=opus]/ba/b">Audio seul (Opus)</option>
+    </select>
+
+    <div class="tools-grid">
+      <button id="installFfmpegBtn" class="btn-secondary">Install FFmpeg</button>
+      <button id="installYtdlpBtn" class="btn-secondary">Install yt-dlp</button>
+      <button id="checkToolsBtn" class="btn-secondary">Check</button>
+    </div>
+
+    <div class="progress-wrapper">
+      <div id="progressBar" class="progress-bar"></div>
+      <span id="progressText" class="progress-text">Prêt</span>
+    </div>
+
+    <pre id="logOutput" class="log-box"></pre>
+
+    <button id="downloadBtn" class="btn-primary">Télécharger média</button>
+
+    <div id="aboutModal" class="modal hidden">
+      <div class="modal-content">
+        <h3>À propos</h3>
+        <p><strong>Medias Downloader v1.0 - 20261225</strong><br>
+        Designed by Crius - coded by Gemini<br>
+        mail: lucky.asp.fuoc@mask.me</p>
+        <button id="closeAboutBtn" class="btn-secondary">Fermer</button>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
